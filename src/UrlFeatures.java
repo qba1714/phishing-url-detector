@@ -1,6 +1,4 @@
-import org.w3c.dom.ls.LSOutput;
 
-import javax.swing.plaf.PanelUI;
 public class UrlFeatures {
 
     public static void wypiszZEfektem(String tekst) throws InterruptedException {
@@ -48,6 +46,45 @@ public class UrlFeatures {
 
 
         System.out.println("Liczba myślników:" + liczbaMyslnikow);
+
+        String malyUrl = url.toLowerCase();
+        int ryzyko = 0;
+        if (!malyUrl.startsWith("https://")) {
+            ryzyko += 20;
+        }
+
+        if (malyUrl.contains("@")) {
+            ryzyko += 25;
+
+        }
+       String[] slowaPulapki = {"login", "verify", "secure", "bank"};
+        for (String slowo : slowaPulapki) {
+            if (malyUrl.contains(slowo)){
+                ryzyko += 25;
+                break;
+            }
+        }
+
+
+        if (liczbaKropek > 3)
+            ryzyko += 15;
+        if (liczbaMyslnikow > 1)
+            ryzyko += 15;
+
+        System.out.println("Ryzyko: " + ryzyko);
+
+        int bezpieczny = 100 - ryzyko;
+        String czerwony = "\u001B[31m";
+        String zielony = "\u001B[32m";
+        String reset = "\u001B[0m";
+
+        if (ryzyko >= 50) {
+            System.out.println(czerwony + "PHISHING! Ryzyko: " + ryzyko + "%, bezpieczny: " + bezpieczny + "%" + reset);
+
+        } else {
+            System.out.println(zielony + "BEZPIECZNY! Ryzyko: " + ryzyko + "%, bezpieczny: " + bezpieczny + "%" + reset );
+        }
+
     }
 
 }
